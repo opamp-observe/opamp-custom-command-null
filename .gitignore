@@ -1,0 +1,12 @@
+# Copyright 2026 opamp.info
+# SPDX-License-Identifier: Apache-2.0
+.venv/
+.pytest_cache/
+.ruff_cache/
+**/__pycache__/
+*.pyc
+.coverage
+coverage.xml
+dist/
+build/
+*.egg-info/

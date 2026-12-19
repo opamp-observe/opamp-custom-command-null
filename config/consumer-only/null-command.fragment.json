@@ -1,0 +1,6 @@
+{
+  "consumer": {
+    "allow_custom_capabilities": true,
+    "allow_custom_responses": true
+  }
+}

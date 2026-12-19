@@ -1,0 +1,32 @@
+# Copyright 2026 opamp.info
+# SPDX-License-Identifier: Apache-2.0
+
+[project]
+name = "opamp-custom-command-null"
+version = "0.1.0"
+description = "Development workspace for the independent OpAMP null command"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "OpAMP Observe contributors" }]
+dependencies = []
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = ["hatchling>=1.27,<2", "pylint>=3", "pytest>=8", "pytest-asyncio>=0.23", "pytest-cov>=7", "ruff>=0.15"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["scripts", "tests", "consumer/src", "provider/src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-q", "--cov-branch", "--cov=opamp_null_consumer", "--cov=opamp_null_provider", "--cov-report=term-missing"]
+asyncio_default_fixture_loop_scope = "function"

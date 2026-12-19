@@ -1,0 +1,23 @@
+# Copyright 2026 opamp.info
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "opamp-null-consumer"
+version = "0.1.0"
+description = "Installed OpAMP null command handler"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "OpAMP Observe contributors" }]
+dependencies = ["opamp-consumer==0.9.0"]
+
+[project.entry-points."opamp_consumer.custom_handlers"]
+nullcommand = "opamp_null_consumer.handler:NullCommandHandler"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/opamp_null_consumer"]
