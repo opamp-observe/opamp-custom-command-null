@@ -2,6 +2,12 @@
 
 # Change review
 
+## Core and Python version requirements, 2026-12-19
+
+The consumer and provider wheels now require `opamp-consumer>0.8.0` and `opamp-server>0.8.0`, respectively, and each requires Python `>=3.12`. This expresses the requested Python minor-version floor; `>3.11` would also allow later 3.11 patch releases. Core 0.9.0 remains the tested integration build, and both roles should use matching reviewed core wheels. The two packages remain independently installable and share only the versioned JSON payload contract.
+
+Validation: the repository-local Python 3.12.13 check passed Ruff, Pylint, five installed-wheel tests with 92% branch coverage, and wheel/source-distribution verification. The built wheel metadata carries the new Python and core requirements, and `uv pip check` found no conflicts in the tested 0.9.0 integration environment. A future core release should be tested before deployment because the dependency range has no upper bound.
+
 ## Extraction and response, 2026-12-19
 
 The null command is owned by two installed role distributions in this repository. Core retains generic registration, transport, UI queueing, and received-event display. The result contract is versioned JSON inside the existing CustomMessage envelope. The consumer creates the IP and UTC time locally. The provider checks the request UUID and authenticated agent before returning one event sentence. No shared library is needed for this small contract; core owns `opamp-shared` and each role depends on its matching core distribution.

@@ -10,8 +10,8 @@ from zipfile import ZipFile
 from build_packages import ROOT
 
 EXPECTED = {
-    "consumer": ("opamp_null_consumer", "opamp-consumer==0.9.0", "opamp_consumer.custom_handlers"),
-    "provider": ("opamp_null_provider", "opamp-server==0.9.0", "opamp_provider.custom_commands"),
+    "consumer": ("opamp_null_consumer", "opamp-consumer>0.8.0", "opamp_consumer.custom_handlers"),
+    "provider": ("opamp_null_provider", "opamp-server>0.8.0", "opamp_provider.custom_commands"),
 }
 
 
@@ -28,6 +28,8 @@ def verify_wheels() -> None:
                 name for name in names if name.endswith(".dist-info/entry_points.txt")
             )
             metadata = Parser().parsestr(archive.read(metadata_path).decode())
+            if metadata["Requires-Python"] != ">=3.12":
+                raise ValueError(f"incorrect {component} Python requirement")
             if dependency not in metadata.get_all("Requires-Dist", []):
                 raise ValueError(f"missing {component} core dependency")
             if group not in archive.read(entry_path).decode():

@@ -6,7 +6,7 @@ name = "opamp-custom-command-null"
 version = "0.1.0"
 description = "Development workspace for the independent OpAMP null command"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = "Apache-2.0"
 authors = [{ name = "OpAMP Observe contributors" }]
 dependencies = []
@@ -19,7 +19,7 @@ dev = ["hatchling>=1.27,<2", "pylint>=3", "pytest>=8", "pytest-asyncio>=0.23", "
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py312"
 src = ["scripts", "tests", "consumer/src", "provider/src"]
 
 [tool.ruff.lint]

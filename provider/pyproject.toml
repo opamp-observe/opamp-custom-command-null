@@ -10,11 +10,11 @@ name = "opamp-null-provider"
 version = "0.1.0"
 description = "Installed OpAMP null command provider"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "OpAMP Observe contributors" }]
-dependencies = ["opamp-server==0.9.0"]
+dependencies = ["opamp-server>0.8.0"]
 
 [project.entry-points."opamp_provider.custom_commands"]
 nullcommand = "opamp_null_provider.command:create_command"

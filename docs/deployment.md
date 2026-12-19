@@ -2,7 +2,7 @@
 
 # Build and deploy
 
-Use Python 3.11 or newer and `uv`. The two distributions pin the 0.9.0 core role distributions. The root `uv.lock` is for development tools; it does not install core or the extension into a service. The build helper stages the one repository `LICENSE` in each temporary role build root and produces wheels and source distributions under `dist/`.
+Use Python 3.12 or newer and `uv`. The two role distributions require matching OpAMP core role packages newer than 0.8.0; integration is tested with 0.9.0. The root `uv.lock` is for development tools; it does not install core or the extension into a service. The build helper stages the one repository `LICENSE` in each temporary role build root and produces wheels and source distributions under `dist/`.
 
 ```powershell
 uv sync --locked
